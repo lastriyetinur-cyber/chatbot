@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floating Chatbot n8n</title>
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f0f4ff, #e8faff);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      text-align: center;
+      color: #0077cc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Selamat datang di Chatbot n8n 👋</h1>
+
+  <script type="module">
+    import { createChat } from "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js";
+
+    createChat({
+      webhookUrl: "https://rizkyamaliacharolinem.app.n8n.cloud/webhook/5f036a17-d64d-4f07-a179-fae5ca307e29/chat",
+      // tanpa "target" supaya otomatis jadi widget floating
+      mode: "fullscreen", // bisa coba: "popup" atau "fullscreen"
+      chatTitle: "Asisten Virtual",
+      theme: {
+        primaryColor: "#0077cc",
+        welcomeMessage: "Halo! Ada yang bisa saya bantu?"
+      }
+    });
+  </script>
+</body>
+</html>
